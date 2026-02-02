@@ -13,6 +13,7 @@ use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\TrashedFilter;
 use Filament\Tables\Table;
 use Filament\Tables\Columns\ImageColumn;
+use Filament\Tables\Filters\SelectFilter;
 
 class ProduksTable
 {
@@ -38,7 +39,12 @@ class ProduksTable
                     ->formatStateUsing(fn ($state) => $state . ' pcs')
                     ->sortable(),
                 IconColumn::make('is_popular')
-                    ->boolean(),
+                    ->boolean()
+                ->boolean()
+                ->trueColor('success')
+                ->falseColor('danger')
+                ->trueIcon('heroicon-o-check-circle')
+                ->falseIcon('heroicon-o-x-circle'),
                 TextColumn::make('deleted_at')
                     ->dateTime()
                     ->sortable()
@@ -53,7 +59,12 @@ class ProduksTable
                     ->toggleable(isToggledHiddenByDefault: true),
             ])
             ->filters([
-                TrashedFilter::make(),
+                SelectFilter::make('category_id')
+                    ->relationship('category', 'name')
+                    ->label('Category'),
+                SelectFilter::make('brand_id')
+                    ->relationship('brand', 'name')
+                    ->label('Brand'),
             ])
             ->recordActions([
                 ViewAction::make(),

@@ -31,6 +31,7 @@ return new class extends Migration
             $table->foreignId('promo_code_id')->nullable()->constrained()->nullOnDelete();
             $table->softDeletes();
             $table->timestamps();
+            $table->bigInteger('discount_amount')->default(0);
         });
     }
 
